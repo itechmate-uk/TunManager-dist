@@ -13,6 +13,8 @@ offers the official download page; nothing else stops working.
 | --- | --- | --- |
 | OpenSSH client (`ssh`, `ssh-keygen`) | every tunnel, terminal and key setup | TunManager drives the system's OpenSSH. Check with `ssh -V`. |
 | A server you can reach with SSH | everything | Your own server, VPS or relay; TunManager is only the client. |
+| An SSH agent app: KeePassXC, Bitwarden, 1Password, or Secretive on macOS | optional (a profile's **Security** > SSH agent app) | Keeps the key inside the app, which unlocks with fingerprint, face, Windows Hello, Touch ID or a master password. TunManager's setup page checks every step. Set the app to lock after **2 minutes** idle (recommended); for KeePassXC also turn on its tray icon. |
+| A FIDO2 USB security key | optional (a profile's **Security** > USB security key) | The key is made on the security key and can never be copied; each connection needs a touch. |
 
 ## Windows
 
@@ -50,6 +52,7 @@ Debian 12 or later, Fedora 38 or later.
 | `zenity` or `kdialog` | questions from the command line when no window runs | `zenity` | `zenity` | `zenity` |
 | rclone and FUSE 3 | optional (Open with > Mount) | `rclone fuse3` | `rclone fuse3` | `rclone fuse3` |
 | `ssh-agent` | optional (FileZilla with a managed key) | in `openssh-client` | | |
+| C compiler, make, zlib and OpenSSL headers, curl, gpg | only on systems whose OpenSSH is older than 9.0 (Ubuntu 22.04, Debian 11, RHEL 8 and 9), to run `install-openssh-user.sh` for quantum-resistant ssh | `build-essential zlib1g-dev libssl-dev curl gnupg` | `gcc make zlib-devel openssl-devel curl gnupg2` | `base-devel zlib openssl curl gnupg` |
 | VS Code, FileZilla | optional (Open with) | from their sites or the distribution | | |
 
 One command for the usual Ubuntu or Debian desktop:
@@ -75,6 +78,7 @@ macOS 12 Monterey or later, Intel or Apple Silicon (one universal app).
 | Terminal, iTerm2 or PuTTY | Terminal button | Terminal is built in; [iTerm2](https://iterm2.com) or PuTTY are used when you choose them. |
 | macFUSE or FUSE-T, and rclone | optional (Open with > Mount) | [macFUSE](https://osxfuse.github.io) or [FUSE-T](https://www.fuse-t.org); [rclone](https://rclone.org/downloads/). |
 | VS Code, FileZilla | optional (Open with) | From their sites. |
+| Homebrew's OpenSSH | only on macOS 12 (its OpenSSH is older than 9.0), for quantum-resistant ssh | `brew install openssh`; TunManager uses it by itself. Or run `install-openssh-user.sh` from the download (it needs the Xcode command line tools and `brew install openssl@3`). |
 
 TunManager does **not** need the Xcode Command Line Tools, Homebrew or Python.
 If macOS ever offers to install the "command line developer tools", that came
@@ -97,4 +101,19 @@ ldd ./tunnelm-desktop | grep "not found"
 ```
 
 No output means nothing is missing. `tunnelm doctor` checks the
-configuration and OpenSSH.
+configuration and OpenSSH, and says whether this computer's ssh has a
+quantum-resistant key exchange (OpenSSH 9.0 or later).
+
+## Quantum-Resistant SSH On Older Systems
+
+On Linux or macOS with OpenSSH older than 9.0, run the installer from the
+TunManager download as your own user (never with sudo):
+
+```bash
+./install-openssh-user.sh
+```
+
+It downloads the latest OpenSSH, checks its signature against the OpenSSH
+release key, and builds it into `~/.local/share/tunnel-manager/openssh`.
+TunManager uses it by itself from its next start. To remove it, delete that
+folder.

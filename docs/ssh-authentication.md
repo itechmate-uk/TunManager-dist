@@ -46,6 +46,37 @@ To use the managed key outside TunManager:
 
 See [Opening A Terminal And Using Managed Keys Everywhere](terminal-and-ssh-config.md).
 
+## Key Protection
+
+From version 0.1.65 a managed key is kept in the OS credential vault, not in
+a key file, and reaches `ssh`, terminals and Open with programs through
+TunManager's own SSH agent. Each profile has a **Security** button whose
+colour says how its key is protected:
+
+- **Red:** Standard, no passphrase. Anything that runs as you can read the
+  vault and use the key.
+- **Yellow:** Standard with a passphrase, asked once or at every connection.
+- **Amber:** the key is in an SSH agent app (KeePassXC, Bitwarden, 1Password,
+  Secretive on macOS, or any agent) that unlocks with a PIN or master
+  password.
+- **Green:** an agent app that unlocks with fingerprint, face, Windows Hello
+  or Touch ID, or a key made on a FIDO2 USB security key (a touch at each
+  connection; it can never be copied).
+
+Moving a key into an agent app: TunManager checks each setup step, moves the
+key (the server keeps the same key) or uses a new key made in the app, checks
+a login through the app, and only then deletes its own copy. **Set the app to
+lock after 2 minutes idle**: while it is unlocked, a program that runs as you
+can ask it to use the key. On Windows, KeePassXC cannot ask before each use
+(Windows' agent refuses such keys), so its lock and "Remove key from agent
+when database is closed/locked" are what protect the key. A Start while the
+app is closed or locked opens it and waits; TunManager never tries a login
+without the key, so a locked app costs no failed login.
+
+No method protects tunnels that are already open, and none replaces the
+two-factor login of the apps you reach through a tunnel: turn that on in
+each app.
+
 ## Tunnel-Only Accounts (Key Handoff)
 
 Some accounts may only open tunnels and have no shell over SSH, for example a
