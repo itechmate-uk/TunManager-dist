@@ -160,6 +160,7 @@ as for any server.
 ```json
 {
   "version": 1,
+  "app": {"name": "Example App"},
   "session": {"supervised": false},
   "features": {
     "events": true,
@@ -176,6 +177,9 @@ as for any server.
   }
 }
 ```
+
+`app.name` is optional (up to 40 characters). TunManager uses it in the key handoff and key swap messages, for
+example "approve the new key in Example App"; without it they say "the app".
 
 | Feature | When `false` | When `true` |
 |---|---|---|
