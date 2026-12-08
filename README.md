@@ -75,6 +75,7 @@ archives remain the command interface.
 - [Opening A Server In Your Programs (Open With: WinSCP, rclone, VS Code)](docs/open-with.md)
 - [Tunnel Imports And Remote Services](docs/remote-services.md)
 - [Notifications And Local File Bridge](docs/notifications-and-file-bridge.md)
+- [Using TunManager As The Client For Your Tunnel App (for app developers)](docs/tunnel-app-integration.md)
 - [Platform Support](docs/platform-support.md)
 - [Unsigned Build Safety](docs/unsigned-builds.md)
 - [Troubleshooting](docs/troubleshooting.md)

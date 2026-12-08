@@ -97,6 +97,9 @@ what its session supports:
 Removing the dedicated key from the Authentication panel asks the application
 to remove it too.
 
+Application developers: the endpoints and steps are in
+[Using TunManager As The Client For Your Tunnel App](tunnel-app-integration.md).
+
 ## Shared Configurations
 
 A shared/mounted tunnel TOML contains only portable tunnel definitions. Every
